@@ -18,9 +18,9 @@
 
 | Node | Role | Hardware |
 |---|---|---|
-| 1 | Pump station (spec Node A) | 3 relays + pumps, 3 reservoir water sensors, buzzer |
+| 1 | Pump station (spec Node A) | 3 relays + pumps, 3 reservoir ultrasonic level sensors, buzzer |
 | 2 | Control center and gateway (spec Node C) | joystick, OLED, buzzer, USB serial dashboard |
-| 3 | Output (spec Node B) | cup water sensor, OLED, RGB status LED |
+| 3 | Output (spec Node B) | cup ultrasonic level sensor, OLED, RGB status LED |
 
 - Radio: ESP-NOW broadcast with a one-hop relay (`barista_mesh.h`). No router, no pairing.
 - Messages: JSON with node, zone, seq, uptime, readings and state. Largest (a full order queue) is about 225 bytes (limit 250).

@@ -17,26 +17,27 @@ that node (see [[Getting Started]]).
 | `ING` | `{"coffee", "milk", "cream"}` |  | [25](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L25) |
 | `RELAY_PIN` | `{25, 26, 27}` | 10k pull-downs keep them LOW while the ESP32 resets | [28](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L28) |
 | `RELAY_ON` | `HIGH` | HIGH for active-HIGH relay modules (jumper on H). If a relay clicks | [29](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L29) |
-| `LEVEL_PIN` | `{32, 33, 34}` | ADC1 only: ADC2 reads garbage while the mesh radio is on | [31](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L31) |
-| `BUZZER_PIN` | `13` |  | [32](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L32) |
-| `BUZZER_ON` | `LOW` | idle level is the opposite, so no current flows while silent | [33](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L33) |
-| `ALARM_HZ` | `2700` | passive buzzer: alarm and test beeps are a tone at this pitch | [34](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L34) |
-| `POUR_SOUND` | `POUR_GURGLE` | while a pump runs: a coffee machine gurgle, or the walking | [36](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L36) |
-| `FLOW_ML_PER_S` | `{20.0, 20.0, 20.0}` | calibrate: run each pump 10 s into a measuring cup, mL / 10 | [40](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L40) |
-| `LEVEL_PCT` | `{   0,             37,   69,  100}` |  | [55](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L55) |
-| `LEVEL_RAW` | `{{1071,          1185, 1246, 1287},   // coffee  (first column measured, …` |  | [56](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L56) |
-| `LEVEL_SAMPLES` | `16` | averaged per reading: one ADC sample jumps by ~100 | [59](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L59) |
-| `LEVEL_LOCK_PCT` | `10` | below: that pump is locked (dry-run protection) | [60](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L60) |
-| `LEVEL_UNLOCK_PCT` | `20` | must refill above this to unlock (hysteresis, no relay chatter) | [61](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L61) |
-| `CUP_FULL_PCT` | `90` | Node 3 cup reading that stops the pump | [62](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L62) |
-| `MAX_POUR_ML` | `300` | reject orders bigger than the cup | [63](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L63) |
-| `HEARTBEAT_MS` | `1000` |  | [64](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L64) |
-| `WATCHDOG_MS` | `3000` | loop() frozen this long -> reset, relays off (same as LOST_MS) | [65](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L65) |
-| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [66](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L66) |
-| `CUP_STALE_MS` | `1500` | never pour blind longer than this (Node 3 sends 4x/s while pouring) | [67](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L67) |
-| `STATE_NAME` | `{"NORMAL", "DEGRADED", "SAFE"}` |  | [70](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L70) |
-| `QUEUE_MAX` | `7` | the queue message must fit one ESP-NOW frame (250 bytes) | [94](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L94) |
-| `STEP_GAP_MS` | `400` | pause between a drink's ingredients | [95](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L95) |
+| `LEVEL_TRIG` | `{18, 19, 23}` | HC-SR04 per reservoir (coffee, milk, cream), see barista_sonar.h | [31](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L31) |
+| `LEVEL_ECHO` | `{32, 33, 34}` | 34 is input-only, fine for Echo | [32](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L32) |
+| `BUZZER_PIN` | `13` |  | [33](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L33) |
+| `BUZZER_ON` | `LOW` | idle level is the opposite, so no current flows while silent | [34](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L34) |
+| `ALARM_HZ` | `2700` | passive buzzer: alarm and test beeps are a tone at this pitch | [35](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L35) |
+| `POUR_SOUND` | `POUR_GURGLE` | while a pump runs: a coffee machine gurgle, or the walking | [37](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L37) |
+| `FLOW_ML_PER_S` | `{20.0, 20.0, 20.0}` | calibrate: run each pump 10 s into a measuring cup, mL / 10 | [41](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L41) |
+| `LEVEL_EMPTY_MM` | `{120, 120, 120}` | coffee, milk, cream | [51](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L51) |
+| `LEVEL_FULL_MM` | `{ 30,  30,  30}` |  | [52](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L52) |
+| `LEVEL_RANK` | `3` | 2nd longest of 5 pings: a stray echo can make a reservoir look emptier | [53](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L53) |
+| `LEVEL_LOCK_PCT` | `10` | below: that pump is locked (dry-run protection) | [55](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L55) |
+| `LEVEL_UNLOCK_PCT` | `20` | must refill above this to unlock (hysteresis, no relay chatter) | [56](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L56) |
+| `CUP_FULL_PCT` | `90` | Node 3 cup reading that stops the pump | [57](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L57) |
+| `MAX_POUR_ML` | `300` | reject orders bigger than the cup | [58](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L58) |
+| `HEARTBEAT_MS` | `1000` |  | [59](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L59) |
+| `WATCHDOG_MS` | `3000` | loop() frozen this long -> reset, relays off (same as LOST_MS) | [60](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L60) |
+| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [61](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L61) |
+| `CUP_STALE_MS` | `1500` | never pour blind longer than this (Node 3 sends 4x/s while pouring) | [62](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L62) |
+| `STATE_NAME` | `{"NORMAL", "DEGRADED", "SAFE"}` |  | [65](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L65) |
+| `QUEUE_MAX` | `7` | the queue message must fit one ESP-NOW frame (250 bytes) | [92](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L92) |
+| `STEP_GAP_MS` | `400` | pause between a drink's ingredients | [93](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L93) |
 
 ### Node 2 · Control center
 
@@ -72,15 +73,15 @@ that node (see [[Getting Started]]).
 | `NODE_ID` | `3` |  | [22](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L22) |
 | `ZONE` | `"output"` |  | [23](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L23) |
 | `ING` | `{"coffee", "milk", "cream"}` |  | [24](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L24) |
-| `CUP_PIN` | `32` | ADC1 only: ADC2 reads garbage while the mesh radio is on | [27](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L27) |
-| `RGB_PIN` | `{25, 26, 27}` | R, G, B of a common-anode LED (V pin on 3V3): LOW = on | [28](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L28) |
-| `CUP_PCT` | `{0,    40,   50,    70,   85,  100}` |  | [44](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L44) |
-| `CUP_RAW` | `{138, 941, 1054,  1194, 1252, 1293}` | dry and 4.25 cm measured, the rest estimated | [45](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L45) |
-| `CUP_POINTS` | `sizeof(CUP_PCT) / sizeof(CUP_PCT[0])` |  | [46](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L46) |
-| `CUP_SAMPLES` | `32` | averaged per reading: one ADC sample jumps by ~100 | [47](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L47) |
-| `HEARTBEAT_MS` | `1000` |  | [48](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L48) |
-| `FAST_MS` | `250` | while a pump runs, Node 1 needs a fresh cup level | [49](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L49) |
-| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [50](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L50) |
+| `CUP_TRIG` | `18` | HC-SR04 above the cup, see barista_sonar.h | [27](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L27) |
+| `CUP_ECHO` | `32` |  | [28](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L28) |
+| `RGB_PIN` | `{25, 26, 27}` | R, G, B of a common-anode LED (V pin on 3V3): LOW = on | [29](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L29) |
+| `CUP_EMPTY_MM` | `108` |  | [40](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L40) |
+| `CUP_FULL_MM` | `32` |  | [41](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L41) |
+| `CUP_RANK` | `1` | 2nd shortest of 5 pings: a stray echo can make the cup look fuller | [42](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L42) |
+| `HEARTBEAT_MS` | `1000` |  | [44](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L44) |
+| `FAST_MS` | `250` | while a pump runs, Node 1 needs a fresh cup level | [45](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L45) |
+| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [46](https://github.com/bash-y/mesh-barista/blob/main/node3_output/node3_output.ino#L46) |
 
 ### Mesh (all nodes)
 

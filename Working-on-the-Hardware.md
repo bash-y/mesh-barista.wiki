@@ -5,7 +5,7 @@
 **Board:** generic ESP32 Dev Module, FQBN `esp32:esp32:esp32` (core `esp32:esp32` 3.3.x).
 Libraries: ArduinoJson 7, Adafruit SSD1306 + GFX (Nodes 2 and 3).
 
-**Shared files:** never edit `barista_mesh.h`, `barista_web.h`, `barista_music.h` or `dashboard_html.h`
+**Shared files:** never edit `barista_mesh.h`, `barista_web.h`, `barista_music.h`, `barista_sonar.h` or `dashboard_html.h`
 inside a node folder. Edit the masters in `dashboard_src/` and run `python3 dashboard_src/build_assets.py`,
 which copies them into all three sketch folders and regenerates the gzipped page.
 
@@ -16,12 +16,15 @@ compile and upload from the copy. The repo must keep `CHANGE_ME_SSID` / `CHANGE_
 S=/tmp/barista-build; n=node1_pump_station; port=/dev/cu.usbserial-4
 mkdir -p "$S" && rm -rf "${S:?}/${n:?}" && cp -R "$n" "$S/"
 sed -i '' 's/"CHANGE_ME_SSID"/"Bashy"/; s/"CHANGE_ME_PASSWORD"/""/' "$S/$n/$n.ino"
-arduino-cli compile --fqbn esp32:esp32:esp32 --upload -p "$port" "$S/$n"
+arduino-cli compile --fqbn esp32:esp32:esp32 "$S/$n"
+arduino-cli upload --fqbn esp32:esp32:esp32 -p "$port" --upload-property upload.speed=115200 "$S/$n"
 ```
 
-Ports on the development Mac last time: Node 1 `/dev/cu.usbserial-4`, Node 2 `/dev/cu.usbserial-3`,
-Node 3 `/dev/cu.usbserial-0001`. They can change on replug: check with `ls /dev/cu.usbserial-*` and
-confirm by reading the boot line (`ESP-NOW up on channel 1, node N`).
+The default upload speed failed on Node 3's board on 2026-12-08; 115200 works on all of them (about 60 s).
+
+Ports on the development Mac on 2026-12-08: Node 1 `/dev/cu.usbserial-0001`, Node 2 `/dev/cu.usbserial-4`,
+Node 3 `/dev/cu.usbserial-2`. **They change on replug.** Always confirm right before flashing by reading
+the port: Node 1 prints `levels ...`, Node 2 the mesh dashboard / `EVENTS:`, Node 3 `cup mm=...`.
 
 **Every flash or reset of Node 1 puts it in SAFE.** Click the joystick (or Acknowledge on the
 dashboard) once to leave SAFE.
