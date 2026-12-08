@@ -44,8 +44,8 @@ arduino-cli upload --fqbn esp32:esp32:esp32 -p "$port" --upload-property upload.
 
 The default upload speed failed on Node 3's board on 2026-12-08; 115200 works on all of them (about 60 s).
 
-Ports on the development Mac on 2026-12-08: Node 1 `/dev/cu.usbserial-0001`, Node 2 `/dev/cu.usbserial-4`,
-Node 3 `/dev/cu.usbserial-2`. **They change on replug.** Always confirm right before flashing by reading
+Ports on the development Mac on 2026-12-08 (late): Node 1 `/dev/cu.usbserial-3`, Node 2 `/dev/cu.usbserial-4`,
+Node 3 `/dev/cu.usbserial-0001`. **They change on replug.** Always confirm right before flashing by reading
 the port: Node 1 prints `levels ...`, Node 2 the mesh dashboard / `EVENTS:`, Node 3 `cup mm=...`.
 
 **Every flash or reset of Node 1 puts it in SAFE.** Click the joystick (or Acknowledge on the

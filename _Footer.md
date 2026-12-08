@@ -1,1 +1,1 @@
-Built from [`5accabc`](https://github.com/bash-y/mesh-barista/commit/5accabc75c2a23767492242164556840d992b52a) on 2026-12-08 20:08 UTC. This wiki is generated: edit [`wiki/pages/`](https://github.com/bash-y/mesh-barista/tree/main/wiki/pages) or the files it includes, not these pages.
+Built from [`c109f41`](https://github.com/bash-y/mesh-barista/commit/c109f41003e785469a046666fa019d433817fd57) on 2026-12-08 20:09 UTC. This wiki is generated: edit [`wiki/pages/`](https://github.com/bash-y/mesh-barista/tree/main/wiki/pages) or the files it includes, not these pages.

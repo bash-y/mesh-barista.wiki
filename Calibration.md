@@ -7,8 +7,10 @@ values are in [[Configuration Reference]] (`LEVEL_RAW`, `CUP_RAW`, `FLOW_ML_PER_
 
 7. ~~Measure the water sensors properly~~ / 8. ~~Stop the sensor drift~~ **Replaced:** the strip sensors
    are gone; see the wrap-up plan above for calibrating the ultrasonics.
-9. **Check the dry-run lock height.** The lock trips at 10 % of the usable depth. If a pump's intake sits
-   higher, raise `LEVEL_LOCK_PCT` / `LEVEL_UNLOCK_PCT`.
+9. **Check the dry-run lock height.** With the cup calibration the lock trips at about 7.6 mm of liquid,
+   below the pump's ~1 cm pickup, so a pump can suck a little air before it locks. Either measure
+   `LEVEL_EMPTY_MM` in place (distance with liquid at the pickup level) or raise `LEVEL_LOCK_PCT` /
+   `LEVEL_UNLOCK_PCT` (e.g. 15 / 25).
 
 <sub>From [HANDOFF.md](https://github.com/bash-y/mesh-barista/blob/main/HANDOFF.md). Edit it there, not here.</sub>
 
