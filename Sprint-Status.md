@@ -8,7 +8,7 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 
 | Milestone | Due | Progress (issues) | Issues closed | Story points done | Goal |
 | --- | --- | --- | --- | --- | --- |
-| [Reliable hardware](https://github.com/bash-y/mesh-barista/milestone/1) | Nov 29, 2026 | `░░░░░░░░░░` 0% | 0 / 14 | 0 / 18 | Sprint 1. Node 1 no longer resets when the cream pump starts, readings stop drifting, the order queue is proven on real hardware, and the known firmware weak spots are fixed. |
+| [Reliable hardware](https://github.com/bash-y/mesh-barista/milestone/1) | Nov 29, 2026 | `░░░░░░░░░░` 0% | 0 / 15 | 0 / 18 | Sprint 1. Node 1 no longer resets when the cream pump starts, readings stop drifting, the order queue is proven on real hardware, and the known firmware weak spots are fixed. |
 | [Measured accuracy](https://github.com/bash-y/mesh-barista/milestone/2) | Dec 06, 2026 | `░░░░░░░░░░` 0% | 0 / 13 | 0 / 12 | Sprint 2. Every pour and safety stop is based on measured numbers: pump flow rates, pour error, and ruler-calibrated level sensors. Docs match the hardware. |
 | [Next-version design](https://github.com/bash-y/mesh-barista/milestone/3) | Dec 13, 2026 | `░░░░░░░░░░` 0% | 0 / 13 | 0 / 16 | Sprint 2. Design work for the next version, from Dr. Okan's feedback at the Nov 12 presentation: accuracy across liquids, materials, pumps, weight sensing, and the accessory product direction. |
 
@@ -30,10 +30,11 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 - ⬜ Task: Dry run the order queue from 2-3 phones [#17](https://github.com/bash-y/mesh-barista/issues/17) · 2 pts · unassigned
 - ⬜ Task: Listen to every sound once [#18](https://github.com/bash-y/mesh-barista/issues/18) · 1 pt · unassigned
 
-⬜ **The firmware handles duplicates, slow phones and resets without losing work** [#4](https://github.com/bash-y/mesh-barista/issues/4) · 6 pts · 0/3 done · *unassigned*
+⬜ **The firmware handles duplicates, slow phones and resets without losing work** [#4](https://github.com/bash-y/mesh-barista/issues/4) · 6 pts · 0/4 done · *unassigned*
 - ⬜ Bug: A relayed mesh message can be processed twice [#36](https://github.com/bash-y/mesh-barista/issues/36) · 2 pts · unassigned
 - ⬜ Issue: A slow phone can block a node longer than Node 1's watchdog [#37](https://github.com/bash-y/mesh-barista/issues/37) · 2 pts · unassigned
 - ⬜ Issue: The order queue is lost when Node 1 resets [#38](https://github.com/bash-y/mesh-barista/issues/38) · 2 pts · unassigned
+- ⬜ Bug: The host test harness no longer builds [#41](https://github.com/bash-y/mesh-barista/issues/41) · 3 pts · unassigned
 
 ### Measured accuracy · due Dec 06, 2026
 
@@ -77,3 +78,4 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 - Bug: A relayed mesh message can be processed twice [#36](https://github.com/bash-y/mesh-barista/issues/36)
 - Issue: A slow phone can block a node longer than Node 1's watchdog [#37](https://github.com/bash-y/mesh-barista/issues/37)
 - Issue: The order queue is lost when Node 1 resets [#38](https://github.com/bash-y/mesh-barista/issues/38)
+- Bug: The host test harness no longer builds [#41](https://github.com/bash-y/mesh-barista/issues/41)
