@@ -29,15 +29,16 @@ that node (see [[Getting Started]]).
 | `LEVEL_RANK` | `3` | 2nd longest of 5 pings: a stray echo can make a reservoir look emptier | [53](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L53) |
 | `LEVEL_LOCK_PCT` | `10` | below: that pump is locked (dry-run protection) | [55](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L55) |
 | `LEVEL_UNLOCK_PCT` | `20` | must refill above this to unlock (hysteresis, no relay chatter) | [56](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L56) |
-| `CUP_FULL_PCT` | `90` | Node 3 cup reading that stops the pump | [57](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L57) |
-| `MAX_POUR_ML` | `300` | reject orders bigger than the cup | [58](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L58) |
-| `HEARTBEAT_MS` | `1000` |  | [59](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L59) |
-| `WATCHDOG_MS` | `3000` | loop() frozen this long -> reset, relays off (same as LOST_MS) | [60](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L60) |
-| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [61](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L61) |
-| `CUP_STALE_MS` | `1500` | never pour blind longer than this (Node 3 sends 4x/s while pouring) | [62](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L62) |
-| `STATE_NAME` | `{"NORMAL", "DEGRADED", "SAFE"}` |  | [65](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L65) |
-| `QUEUE_MAX` | `7` | the queue message must fit one ESP-NOW frame (250 bytes) | [92](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L92) |
-| `STEP_GAP_MS` | `400` | pause between a drink's ingredients | [93](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L93) |
+| `LEVEL_UNLOCK_MS` | `1000` | ...and stay above it this long: one stray echo can't unlock a dry pump | [57](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L57) |
+| `CUP_FULL_PCT` | `90` | Node 3 cup reading that stops the pump | [58](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L58) |
+| `MAX_POUR_ML` | `300` | reject orders bigger than the cup | [59](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L59) |
+| `HEARTBEAT_MS` | `1000` |  | [60](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L60) |
+| `WATCHDOG_MS` | `3000` | loop() frozen this long -> reset, relays off (same as LOST_MS) | [61](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L61) |
+| `LOST_MS` | `3000` | 3 missed heartbeats, direct or relayed | [62](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L62) |
+| `CUP_STALE_MS` | `1500` | never pour blind longer than this (Node 3 sends 4x/s while pouring) | [63](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L63) |
+| `STATE_NAME` | `{"NORMAL", "DEGRADED", "SAFE"}` |  | [66](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L66) |
+| `QUEUE_MAX` | `7` | the queue message must fit one ESP-NOW frame (250 bytes) | [94](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L94) |
+| `STEP_GAP_MS` | `400` | pause between a drink's ingredients | [95](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L95) |
 
 ### Node 2 · Control center
 
