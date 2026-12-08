@@ -24,8 +24,8 @@ that node (see [[Getting Started]]).
 | `ALARM_HZ` | `2700` | passive buzzer: alarm and test beeps are a tone at this pitch | [35](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L35) |
 | `POUR_SOUND` | `POUR_GURGLE` | while a pump runs: a coffee machine gurgle, or the walking | [37](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L37) |
 | `FLOW_ML_PER_S` | `{20.0, 20.0, 20.0}` | calibrate: run each pump 10 s into a measuring cup, mL / 10 | [41](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L41) |
-| `LEVEL_EMPTY_MM` | `{120, 120, 120}` | coffee, milk, cream | [51](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L51) |
-| `LEVEL_FULL_MM` | `{ 30,  30,  30}` |  | [52](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L52) |
+| `LEVEL_EMPTY_MM` | `{108, 108, 108}` | coffee, milk, cream | [51](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L51) |
+| `LEVEL_FULL_MM` | `{ 32,  32,  32}` |  | [52](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L52) |
 | `LEVEL_RANK` | `3` | 2nd longest of 5 pings: a stray echo can make a reservoir look emptier | [53](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L53) |
 | `LEVEL_LOCK_PCT` | `10` | below: that pump is locked (dry-run protection) | [55](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L55) |
 | `LEVEL_UNLOCK_PCT` | `20` | must refill above this to unlock (hysteresis, no relay chatter) | [56](https://github.com/bash-y/mesh-barista/blob/main/node1_pump_station/node1_pump_station.ino#L56) |
