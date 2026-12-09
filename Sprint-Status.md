@@ -9,7 +9,7 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 | Milestone | Due | Progress (issues) | Issues closed | Story points done | Goal |
 | --- | --- | --- | --- | --- | --- |
 | [Reliable hardware](https://github.com/bash-y/mesh-barista/milestone/1) | Nov 29, 2026 | `░░░░░░░░░░` 7% | 1 / 15 | 0 / 18 | Sprint 1. Node 1 no longer resets when the cream pump starts, readings stop drifting, the order queue is proven on real hardware, and the known firmware weak spots are fixed. |
-| [Measured accuracy](https://github.com/bash-y/mesh-barista/milestone/2) | Dec 06, 2026 | `░░░░░░░░░░` 8% | 1 / 13 | 0 / 14 | Sprint 2. Every pour and safety stop is based on measured numbers: pump flow rates, pour error, and ruler-calibrated level sensors. Docs match the hardware. |
+| [Measured accuracy](https://github.com/bash-y/mesh-barista/milestone/2) | Dec 06, 2026 | `█░░░░░░░░░` 15% | 2 / 13 | 0 / 14 | Sprint 2. Every pour and safety stop is based on measured numbers: pump flow rates, pour error, and ruler-calibrated level sensors. Docs match the hardware. |
 | [Next-version design](https://github.com/bash-y/mesh-barista/milestone/3) | Dec 13, 2026 | `░░░░░░░░░░` 0% | 0 / 13 | 0 / 16 | Sprint 2. Design work for the next version, from Dr. Okan's feedback at the Nov 12 presentation: accuracy across liquids, materials, pumps, weight sensing, and the accessory product direction. |
 
 ## Stories and tasks
@@ -24,7 +24,7 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 
 ⬜ **Level sensor readings stay steady over time** [#2](https://github.com/bash-y/mesh-barista/issues/2) · 1 pt · 1/2 done · *unassigned*
 - ✅ Task: Power each water sensor from a GPIO, on only while reading [#15](https://github.com/bash-y/mesh-barista/issues/15) · 3 pts · unassigned
-- ⬜ Task: Log 10 minutes of ultrasonic readings at a constant level [#16](https://github.com/bash-y/mesh-barista/issues/16) · 1 pt · unassigned · ⛔ blocked by #39
+- ⬜ Task: Log 10 minutes of ultrasonic readings at a constant level [#16](https://github.com/bash-y/mesh-barista/issues/16) · 1 pt · unassigned
 
 ⬜ **Orders from phones pour correctly on the real hardware** [#3](https://github.com/bash-y/mesh-barista/issues/3) · 3 pts · 0/2 done · *unassigned*
 - ⬜ Task: Dry run the order queue from 2-3 phones [#17](https://github.com/bash-y/mesh-barista/issues/17) · 2 pts · unassigned
@@ -43,11 +43,11 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 - ⬜ Task: Measure the error on repeated 60 mL pours [#20](https://github.com/bash-y/mesh-barista/issues/20) · 2 pts · unassigned · ⛔ blocked by #19
 - ⬜ Task: Put the measured flow rate and pour error on slide 6 [#21](https://github.com/bash-y/mesh-barista/issues/21) · 1 pt · unassigned · ⛔ blocked by #20
 
-⬜ **Level sensors are calibrated with a ruler** [#6](https://github.com/bash-y/mesh-barista/issues/6) · 7 pts · 1/5 done · *unassigned*
-- ⬜ Task: Calibrate the reservoir ultrasonics (LEVEL_EMPTY_MM / LEVEL_FULL_MM) [#22](https://github.com/bash-y/mesh-barista/issues/22) · 1 pt · unassigned · ⛔ blocked by #39
+⬜ **Level sensors are calibrated with a ruler** [#6](https://github.com/bash-y/mesh-barista/issues/6) · 7 pts · 2/5 done · *unassigned*
+- ⬜ Task: Calibrate the reservoir ultrasonics (LEVEL_EMPTY_MM / LEVEL_FULL_MM) [#22](https://github.com/bash-y/mesh-barista/issues/22) · 1 pt · unassigned
 - ✅ Task: Calibrate the cup sensor (ultrasonic) [#23](https://github.com/bash-y/mesh-barista/issues/23) · 2 pts · unassigned
 - ⬜ Task: Check the dry-run lock height against each pump's intake [#24](https://github.com/bash-y/mesh-barista/issues/24) · 1 pt · unassigned · ⛔ blocked by #22
-- ⬜ Task: Wire Node 1's reservoir ultrasonic sensors and flash the new firmware [#39](https://github.com/bash-y/mesh-barista/issues/39) · 2 pts · unassigned
+- ✅ Task: Wire Node 1's reservoir ultrasonic sensors and flash the new firmware [#39](https://github.com/bash-y/mesh-barista/issues/39) · 2 pts · unassigned
 - ⬜ Task: Test the ultrasonic cup-full stop end to end [#40](https://github.com/bash-y/mesh-barista/issues/40) · 1 pt · unassigned
 
 ⬜ **The docs match the hardware** [#7](https://github.com/bash-y/mesh-barista/issues/7) · 2 pts · 0/2 done · *unassigned*
