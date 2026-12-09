@@ -9,7 +9,7 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 | Milestone | Due | Progress (issues) | Issues closed | Story points done | Goal |
 | --- | --- | --- | --- | --- | --- |
 | [Reliable hardware](https://github.com/bash-y/mesh-barista/milestone/1) | Nov 29, 2026 | `░░░░░░░░░░` 6% | 1 / 16 | 0 / 19 | Sprint 1. Node 1 no longer resets when the cream pump starts, readings stop drifting, the order queue is proven on real hardware, and the known firmware weak spots are fixed. |
-| [Measured accuracy](https://github.com/bash-y/mesh-barista/milestone/2) | Dec 06, 2026 | `████░░░░░░` 40% | 6 / 15 | 0 / 17 | Sprint 2. Every pour and safety stop is based on measured numbers: pump flow rates, pour error, and ruler-calibrated level sensors. Docs match the hardware. |
+| [Measured accuracy](https://github.com/bash-y/mesh-barista/milestone/2) | Dec 06, 2026 | `████░░░░░░` 47% | 7 / 15 | 9 / 17 | Sprint 2. Every pour and safety stop is based on measured numbers: pump flow rates, pour error, and ruler-calibrated level sensors. Docs match the hardware. |
 | [Next-version design](https://github.com/bash-y/mesh-barista/milestone/3) | Dec 13, 2026 | `░░░░░░░░░░` 0% | 0 / 13 | 0 / 16 | Sprint 2. Design work for the next version, from Dr. Okan's feedback at the Nov 12 presentation: accuracy across liquids, materials, pumps, weight sensing, and the accessory product direction. |
 
 ## Stories and tasks
@@ -44,7 +44,7 @@ an issue or milestone changes, and every morning. For the board view, burndown a
 - ⬜ Task: Measure the error on repeated 60 mL pours [#20](https://github.com/bash-y/mesh-barista/issues/20) · 2 pts · unassigned · ⛔ blocked by #19
 - ⬜ Task: Put the measured flow rate and pour error on slide 6 [#21](https://github.com/bash-y/mesh-barista/issues/21) · 1 pt · unassigned · ⛔ blocked by #20
 
-⬜ **Level sensors are calibrated with a ruler** [#6](https://github.com/bash-y/mesh-barista/issues/6) · 9 pts · 6/6 done · *unassigned*
+✅ **Level sensors are calibrated with a ruler** [#6](https://github.com/bash-y/mesh-barista/issues/6) · 9 pts · 6/6 done · *unassigned*
 - ✅ Task: Calibrate the reservoir ultrasonics (LEVEL_EMPTY_MM / LEVEL_FULL_MM) [#22](https://github.com/bash-y/mesh-barista/issues/22) · 1 pt · unassigned
 - ✅ Task: Calibrate the cup sensor (ultrasonic) [#23](https://github.com/bash-y/mesh-barista/issues/23) · 2 pts · unassigned
 - ✅ Task: Check the dry-run lock height against each pump's intake [#24](https://github.com/bash-y/mesh-barista/issues/24) · 1 pt · unassigned
